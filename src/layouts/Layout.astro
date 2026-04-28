@@ -1,0 +1,80 @@
+---
+import type { SiteConfig } from "~/types/site";
+import AuroraBackground from "~/components/AuroraBackground.astro";
+
+interface Props {
+  config: SiteConfig;
+}
+
+const { config } = Astro.props;
+const { theme, seo, profile } = config;
+
+const ogImage = seo.ogImage
+  ? new URL(seo.ogImage, Astro.site ?? Astro.url).toString()
+  : undefined;
+---
+
+<!doctype html>
+<html lang={seo.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {profile.avatar && <link rel="apple-touch-icon" href={profile.avatar} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={theme.fontUrl} rel="stylesheet" />
+
+    <style is:global define:vars={{
+      "bg": theme.bg,
+      "text": theme.text,
+      "text-muted": theme.textMuted,
+      "accent": theme.accent,
+      "accent-strong": theme.accentStrong,
+      "accent-light": theme.accentLight,
+      "card-surface": theme.cardSurface,
+      "radius": theme.radius,
+      "max-w": theme.maxWidth,
+      "font": theme.fontFamily,
+      "aurora-c1": theme.aurora.color1,
+      "aurora-c2": theme.aurora.color2,
+      "aurora-c3": theme.aurora.color3,
+    }}>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html, body { min-height: 100dvh; }
+
+      body {
+        font-family: var(--font), system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      a { color: inherit; }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <AuroraBackground />
+    <slot />
+  </body>
+</html>

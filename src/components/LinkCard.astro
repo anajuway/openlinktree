@@ -1,0 +1,134 @@
+---
+import type { LinkItem } from "~/types/site";
+import Icon from "~/icons/Icon.astro";
+
+interface Props {
+  link: LinkItem;
+}
+
+const { link } = Astro.props;
+const isMail = link.href.startsWith("mailto:");
+const isTel = link.href.startsWith("tel:");
+const target = isMail || isTel ? "_self" : "_blank";
+---
+
+<a
+  href={link.href}
+  class:list={["link-card", { highlight: link.highlight }]}
+  target={target}
+  rel="noopener noreferrer"
+>
+  <div class="link-icon">
+    <Icon name={link.icon} class="icon-svg" />
+  </div>
+  <div class="link-info">
+    <div class="link-label">{link.label}</div>
+    {link.description && <div class="link-desc">{link.description}</div>}
+  </div>
+  <span class="link-arrow" aria-hidden="true">›</span>
+</a>
+
+<style>
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    text-decoration: none;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease,
+      background 0.18s ease;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  }
+
+  .link-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    border-color: var(--accent);
+  }
+
+  .link-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .link-icon :global(.icon-svg) {
+    width: 20px;
+    height: 20px;
+    fill: var(--accent-strong);
+  }
+
+  .link-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .link-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .link-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .link-arrow {
+    color: var(--accent);
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+
+  /* HIGHLIGHT — solid accent treatment */
+  .link-card.highlight {
+    background: var(--accent);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+  }
+
+  .link-card.highlight .link-icon {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .link-card.highlight .link-icon :global(.icon-svg) {
+    fill: #ffffff;
+  }
+
+  .link-card.highlight .link-label {
+    color: #ffffff;
+  }
+
+  .link-card.highlight .link-desc {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .link-card.highlight .link-arrow {
+    color: #ffffff;
+    opacity: 0.9;
+  }
+
+  .link-card.highlight:hover {
+    background: var(--accent-strong);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  }
+</style>

@@ -1,0 +1,232 @@
+---
+import type { CouponItem } from "~/types/site";
+
+interface Props {
+  coupon: CouponItem;
+  index: number;
+}
+
+const { coupon, index } = Astro.props;
+const hasBg = !!coupon.brandBg;
+const hasLogo = !!coupon.logo;
+---
+
+<div
+  class="coupon-card"
+  style={hasBg
+    ? `border-color: ${coupon.brandBg}`
+    : coupon.brandAccent
+      ? `border-color: ${coupon.brandAccent}40`
+      : ""}
+>
+  <a
+    href={coupon.href}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="coupon-link"
+  >
+    <div
+      class:list={[
+        "coupon-body",
+        { branded: hasBg, "has-logo": hasLogo && !hasBg },
+      ]}
+      style={hasBg
+        ? `background: ${coupon.brandBg}; color: ${coupon.brandText ?? "#fff"}`
+        : ""}
+    >
+      {hasLogo && hasBg && (
+        <div class="coupon-logo-wrap">
+          <img src={coupon.logo} alt={coupon.brand} class="coupon-logo" />
+        </div>
+      )}
+      {hasLogo && !hasBg && (
+        <img src={coupon.logo} alt={coupon.brand} class="coupon-logo" />
+      )}
+      {!hasLogo && <div class="coupon-brand">{coupon.brand}</div>}
+      <div
+        class="coupon-desc"
+        style={coupon.brandText ? `color: ${coupon.brandText}` : ""}
+      >
+        {coupon.description}
+      </div>
+    </div>
+  </a>
+
+  <div
+    class:list={["coupon-footer", { branded: hasBg }]}
+    style={hasBg
+      ? `background: ${coupon.brandBg}10; border-top-color: ${coupon.brandBg}30`
+      : ""}
+  >
+    <div class="coupon-code-wrap">
+      <span
+        class="coupon-discount"
+        style={coupon.brandAccent
+          ? `color: ${coupon.brandAccent}`
+          : hasBg
+            ? `color: ${coupon.brandBg}`
+            : ""}
+      >
+        {coupon.discount}
+      </span>
+      <span
+        class="coupon-code"
+        style={coupon.brandAccent
+          ? `background: ${coupon.brandAccent}22; color: ${coupon.brandAccent}`
+          : hasBg
+            ? `background: ${coupon.brandBg}18; color: ${coupon.brandBg}`
+            : ""}
+      >
+        {coupon.code}
+      </span>
+    </div>
+    <button
+      type="button"
+      class="copy-btn"
+      data-code={coupon.code}
+      data-index={index}
+      style={coupon.brandAccent
+        ? `--btn-clr: ${coupon.brandAccent}`
+        : hasBg
+          ? `--btn-clr: ${coupon.brandBg}`
+          : ""}
+    >
+      Copy
+    </button>
+  </div>
+</div>
+
+<style>
+  .coupon-card {
+    background: var(--card-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .coupon-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  }
+
+  .coupon-link {
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+
+  .coupon-body {
+    padding: 1.1rem 1.25rem 0.9rem;
+  }
+
+  .coupon-body.branded,
+  .coupon-body.has-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .coupon-logo-wrap {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 0.35rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .coupon-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .coupon-brand {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .coupon-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .coupon-body.branded .coupon-desc,
+  .coupon-body.has-logo .coupon-desc {
+    margin-top: 0;
+    opacity: 0.9;
+  }
+
+  .coupon-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    background: rgba(255, 255, 255, 0.4);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    gap: 0.75rem;
+  }
+
+  .coupon-footer.branded {
+    border-top-color: transparent;
+  }
+
+  .coupon-code-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .coupon-discount {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .coupon-code {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--accent-light);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .copy-btn {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--btn-clr, var(--accent));
+    background: none;
+    border: 1.5px solid var(--btn-clr, var(--accent));
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .copy-btn:hover,
+  .copy-btn.copied {
+    background: var(--btn-clr, var(--accent));
+    color: #ffffff;
+    border-color: var(--btn-clr, var(--accent));
+  }
+</style>

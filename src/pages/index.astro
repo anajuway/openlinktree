@@ -1,0 +1,108 @@
+---
+import { site } from "~/config/site.config";
+import Layout from "~/layouts/Layout.astro";
+import Hero from "~/components/Hero.astro";
+import LinkCard from "~/components/LinkCard.astro";
+import CouponCard from "~/components/CouponCard.astro";
+
+const footerText = (site.footer ?? "© {year}").replace(
+  "{year}",
+  String(new Date().getFullYear()),
+);
+---
+
+<Layout config={site}>
+  <Hero profile={site.profile} />
+
+  <main class="content">
+    {site.widgets.map((widget) => (
+      <section class="widget">
+        {widget.title && <h2 class="section-title">{widget.title}</h2>}
+
+        {widget.type === "links" && (
+          <div class="stack">
+            {widget.items.map((link) => <LinkCard link={link} />)}
+          </div>
+        )}
+
+        {widget.type === "coupons" && (
+          <div class="stack">
+            {widget.items.map((coupon, i) => (
+              <CouponCard coupon={coupon} index={i} />
+            ))}
+          </div>
+        )}
+      </section>
+    ))}
+  </main>
+
+  <footer class="page-footer">
+    {footerText}
+  </footer>
+</Layout>
+
+<style>
+  .content {
+    width: 100%;
+    max-width: var(--max-w);
+    padding: 1.5rem 1.25rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .widget {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    padding: 0 0.25rem;
+  }
+
+  .page-footer {
+    padding-bottom: 2rem;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    max-width: var(--max-w);
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = btn.getAttribute("data-code") ?? "";
+      try {
+        await navigator.clipboard.writeText(code);
+        const original = btn.textContent;
+        btn.textContent = "Copied ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 2000);
+      } catch {
+        btn.textContent = code;
+      }
+    });
+  });
+</script>

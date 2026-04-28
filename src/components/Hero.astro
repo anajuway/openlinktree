@@ -1,0 +1,67 @@
+---
+import type { Profile } from "~/types/site";
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<header class="hero">
+  <h1 class="hero-name">{profile.name}</h1>
+  {profile.handle && <p class="hero-handle">{profile.handle}</p>}
+  {profile.avatar && (
+    <img src={profile.avatar} alt={profile.name} class="avatar" loading="eager" />
+  )}
+  {profile.bio && <p class="hero-bio">{profile.bio}</p>}
+</header>
+
+<style>
+  .hero {
+    width: 100%;
+    max-width: var(--max-w);
+    padding: 3rem 1.75rem 1.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-name {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .hero-handle {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+    margin: 1rem auto 0;
+    border: 3px solid #ffffff;
+    box-shadow:
+      0 0 0 2.5px var(--accent),
+      0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero-bio {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    line-height: 1.6;
+  }
+</style>

@@ -1,0 +1,31 @@
+{
+  "name": "openlinktree",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Open-source, single-file-config Linktree alternative built with Astro. Customize your profile, links and widgets in one file and deploy anywhere.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "ogl": "^1.0.11"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.6.2"
+  },
+  "keywords": [
+    "linktree",
+    "links-page",
+    "bio-links",
+    "astro",
+    "open-source",
+    "self-hosted",
+    "linkinbio"
+  ]
+}
