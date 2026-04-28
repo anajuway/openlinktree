@@ -3,6 +3,10 @@
 > **An open-source, self-hosted Linktree alternative.**
 > Edit one file, deploy anywhere. No accounts, no tracking, no monthly fee.
 
+<p align="center">
+  <img src="./docs/preview.png" alt="OpenLinkTree preview" width="320" />
+</p>
+
 OpenLinkTree is a beautiful "links-in-bio" page built with [Astro](https://astro.build).
 Customize your profile, links, and widgets in a single TypeScript config file —
 then deploy a static site to Cloudflare Pages, Vercel, Netlify, or GitHub Pages.

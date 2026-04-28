@@ -24,7 +24,7 @@ export const site: SiteConfig = {
     name: "Your Name",
     handle: "@yourhandle",
     bio: "A short tagline about who you are and what you do.",
-    avatar: "/images/avatar.jpg",
+    avatar: "/images/avatar.svg",
   },
 
   seo: {
